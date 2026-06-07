@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineering Challenge | Build Then Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <style> /* DESIGN SYSTEM TOKENS */
+:root {
+    --bg-main: #0a0d14;
+    --bg-surface: #111622;
+    --bg-card: #171e2e;
+    --border-color: #222c41;
+    
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    
+    --accent-purple: #8b5cf6;
+    --accent-green: #10b981;
+    --accent-blue: #3b82f6;
+    --accent-string: #34d399;
+
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* BASE RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    padding-bottom: 60px;
+}
+
+/* UTILITIES & BADGES */
+.badge-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--accent-purple);
+    background: rgba(139, 92, 246, 0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.tag-purple {
+    color: var(--accent-purple);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* HERO HEADER */
+.eng-header {
+    padding: 100px 5% 60px 5%;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-main) 70%);
+}
+
+.header-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.eng-header h1 {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+/* HIGHLIGHTS SECTION */
+.highlights-section {
+    max-width: 1100px;
+    margin: -30px auto 80px auto;
+    padding: 0 20px;
+}
+
+.grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.info-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card-num {
+    font-family: var(--font-mono);
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    color: var(--text-muted);
+    font-size: 18px;
+}
+
+.info-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.info-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* PIPELINE ARCHITECTURE ENGINE */
+.pipeline-section {
+    max-width: 1100px;
+    margin: 0 auto 100px auto;
+    padding: 0 20px;
+}
+
+.section-title-area {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title-area h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* CLI TERMINAL COMPONENT */
+.input-node {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.terminal-pill {
+    background-color: #000000;
+    font-family: var(--font-mono);
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 15px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.terminal-pill .prompt {
+    color: var(--accent-blue);
+    user-select: none;
+}
+
+.terminal-pill .string {
+    color: var(--accent-string);
+}
+
+/* PIPELINE PIPES & GRID */
+.pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.pipeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.pipeline-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-blue);
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.step-idx {
+    background: rgba(255,255,255,0.05);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.vendor-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-blue);
+    font-weight: 500;
+}
+
+.pipeline-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.flow-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    background: rgba(0,0,0,0.2);
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.flow-desc .arrow {
+    color: var(--text-muted);
+}
+
+/* EVALUATION CRITERIA */
+.evaluation-section {
+    background-color: var(--bg-surface);
+    padding: 80px 20px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.container-md {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.evaluation-section h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.criteria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.criteria-item {
+    display: flex;
+    gap: 20px;
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    align-items: flex-start;
+}
+
+.status-icon {
+    color: var(--accent-green);
+    font-weight: bold;
+    background: rgba(16, 185, 129, 0.1);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* TIMELINE SETUP SECTION */
+.setup-section {
+    padding: 80px 20px;
+}
+
+.setup-section h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.setup-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-left: 2px solid var(--border-color);
+    padding-left: 32px;
+    margin-left: 10px;
+}
+
+.timeline-step {
+    position: relative;
+}
+
+.timeline-step h4 span {
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+    margin-right: 8px;
+}
+
+.timeline-step h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.timeline-step p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* SYSTEM FOOTER */
+.eng-footer {
+    max-width: 1100px;
+    margin: 40px auto 0 auto;
+    padding: 40px 20px 0 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-grid h5 {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.footer-grid p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.mono-text {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 900px) {
+    .pipeline-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .grid-2-col, .pipeline-grid, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .eng-header h1 {
+        font-size: 32px;
+    }
+}</style>
+
+    <!-- TOP HEADER -->
+    <header class="eng-header">
+        <div class="header-container">
+            <span class="badge-mono">ENGINEERING TAKE-HOME</span>
+            <h1>Software Engineering Build, Then Demo</h1>
+            <p class="subtitle">This isn't an assignment. It's the job. The exact work you'll do inside the team building real automation that companies pay for.</p>
+        </div>
+    </header>
+
+    <!-- KEY HIGHLIGHTS -->
+    <section class="highlights-section">
+        <div class="grid-2-col">
+            <div class="info-card">
+                <span class="card-num">01</span>
+                <h3>It's the real job</h3>
+                <p>Build a fully automated cold-outreach pipeline, sourcing through mailing. Ship it, then demo it live.</p>
+            </div>
+            <div class="info-card">
+                <span class="card-num">02</span>
+                <h3>Yours to keep</h3>
+                <p>Even if you aren't hired, you walk away with a working, end-to-end product for your portfolio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIPELINE ARCHITECTURE MAP -->
+    <main class="pipeline-section">
+        <div class="section-title-area">
+            <span class="tag-purple">ZERO HUMANS IN THE LOOP</span>
+            <h2>The Pipeline You'll Build</h2>
+            <p>One input. Four stages. A full outreach engine.</p>
+        </div>
+
+        <div class="input-node">
+            <div class="terminal-pill">
+                <span class="prompt">></span> human input: <span class="string">company.domain</span>
+            </div>
+        </div>
+
+        <!-- PIPELINE GRID -->
+        <div class="pipeline-grid">
+            <!-- Stage 1 -->
+            <div class="pipeline-card">
+                <div class="card-head">
+                    <span class="step-idx">1</span>
+                    <span class="vendor-tag">Ocean.io</span>
+                </div>
+                <h4>Find lookalike companies</h4>
+                <div class="flow-desc">seed domain <span class="arrow">→</span> similar domains</div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="pipeline-card">
+                <div class="card-head">
+                    <span class="step-idx">2</span>
+                    <span class="vendor-tag">Prospeo</span>
+                </div>
+                <h4>Find decision-makers</h4>
+                <div class="flow-desc">domains <span class="arrow">→</span> C-suite / VP LinkedIn</div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="pipeline-card">
+                <div class="card-head">
+                    <span class="step-idx">3</span>
+                    <span class="vendor-tag">Eazyreach</span>
+                </div>
+                <h4>Resolve work email IDs</h4>
+                <div class="flow-desc">LinkedIn URLs <span class="arrow">→</span> verified emails</div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="pipeline-card">
+                <div class="card-head">
+                    <span class="step-idx">4</span>
+                    <span class="vendor-tag">Brevo</span>
+                </div>
+                <h4>Send personalized outreach</h4>
+                <div class="flow-desc">emails <span class="arrow">→</span> outreach mail sent</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- EVALUATION CRITERIA -->
+    <section class="evaluation-section">
+        <div class="container-md">
+            <h2>Evaluation Criteria</h2>
+            <p class="section-desc">What we look for during the code-walkthrough and live execution.</p>
+            
+            <div class="criteria-list">
+                <div class="criteria-item">
+                    <div class="status-icon">✓</div>
+                    <div>
+                        <strong>It runs end to end:</strong> One domain in, all four stages fire with zero manual intervention.
+                    </div>
+                </div>
+                <div class="criteria-item">
+                    <div class="status-icon">✓</div>
+                    <div>
+                        <strong>Integrations done right:</strong> Auth, pagination, and error handling wired correctly against real APIs.
+                    </div>
+                </div>
+                <div class="criteria-item">
+                    <div class="status-icon">✓</div>
+                    <div>
+                        <strong>Clean, modular code:</strong> Single-responsibility principle; each stage is an independent, clean unit.
+                    </div>
+                </div>
+                <div class="criteria-item">
+                    <div class="status-icon">✓</div>
+                    <div>
+                        <strong>Resilient to messy data:</strong> Rate limits, missing contacts, or partial failures shouldn't crash the program.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GETTING STARTED SETUP FLOW -->
+    <section class="setup-section">
+        <div class="container-md">
+            <h2>Setup: Do This Before You Code</h2>
+            <div class="setup-timeline">
+                <div class="timeline-step">
+                    <h4><span>01</span> Get a domain first</h4>
+                    <p>Claim one via GitHub Student Developer Pack or get the cheapest one on Namecheap (Fully reimbursed).</p>
+                </div>
+                <div class="timeline-step">
+                    <h4><span>02</span> Create accounts</h4>
+                    <p>Register on Ocean.io, Prospeo, Eazyreach, and Brevo. All platforms provide free tiers with API access.</p>
+                </div>
+                <div class="timeline-step">
+                    <h4><span>03</span> The Dependency Order</h4>
+                    <p>Ocean.io requires a company email account (you@yourdomain.com). Therefore, you cannot skip step 1.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER HELPDESK -->
+    <footer class="eng-footer">
+        <div class="footer-grid">
+            <div>
+                <h5>Reimbursement</h5>
+                <p>Submit invoice screenshot + UPI ID via the internal portal link.</p>
+            </div>
+            <div>
+                <h5>Support & Escalations</h5>
+                <p>WhatsApp Dev-Core Group: <span class="mono-text">+91 99400 91513</span></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
